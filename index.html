@@ -3,40 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B0620">
 <title>Rot Mute: mute the rot in your feed</title>
 <meta name="description" content="Rot Mute is a browser extension. Say what you&#x27;re tired of seeing, review the rules, and hide, dim or shrink matching posts. Always reversible. Coming soon.">
 <meta property="og:title" content="Rot Mute: mute the rot in your feed">
 <meta property="og:description" content="Rot Mute is a browser extension. Say what you&#x27;re tired of seeing, review the rules, and hide, dim or shrink matching posts. Always reversible. Coming soon.">
 <meta property="og:image" content="assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className="js"</script>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="top"><img src="assets/wordmark.png" alt="Rot Mute"><a class="lang" href="ar/" hreflang="ar">العربية</a></div>
-  <div class="grid">
-    <div>
-      <span class="badge">Coming soon</span>
-      <h1>Your feed is full of rot. Mute it.</h1>
-      <p class="sub">Say what you&#x27;re tired of seeing, in plain words. Rot Mute turns it into rules you review, then hides, dims or shrinks matching posts. Always reversible.</p>
-      <form id="waitlist" novalidate data-ok="You&#x27;re on the list. We&#x27;ll email you at launch." data-bad="That didn&#x27;t go through. Please check the email and try again." data-off="The waitlist isn&#x27;t connected yet. Please try again later.">
-        <label for="email">Get a note when it&#x27;s out</label>
-        <div class="row"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email address" dir="ltr"><button type="submit">Join the waitlist</button></div>
-        <div class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
-        <p class="msg" id="msg" role="status" aria-live="polite"></p>
-        <p class="fine">One email when Rot Mute launches. No spam. Unsubscribe anytime.</p>
-      </form>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="nav"><div class="wrap navin">
+  <a class="brand" href="#top" aria-label="Rot Mute"><img src="assets/wordmark.png" alt="Rot Mute" width="119" height="80"></a>
+  <div class="navr"><a class="lang" href="ar/" hreflang="ar">العربية</a><a class="pill" href="#join">Join the waitlist</a></div>
+</div></nav>
+<header class="hero" id="top"><div class="wrap">
+  <span class="badge rv"><i class="dot"></i>Coming soon for Chrome and Firefox</span>
+  <h1 class="rv">Your feed is full of rot. <span class="grad">Mute it.</span></h1>
+  <p class="sub rv">Say what you&#x27;re tired of, in plain words. Rot Mute turns it into rules you review, then hides, dims or shrinks matching posts. Always reversible.</p>
+  <div class="rv" id="join"><form class="waitlist" id="waitlist1" novalidate data-ok="You&#x27;re on the list. We&#x27;ll email you at launch." data-bad="That didn&#x27;t go through. Please check the email and try again." data-off="The waitlist isn&#x27;t connected yet. Please try again later.">
+  <label for="email1">Get a note when it&#x27;s out</label>
+  <div class="row"><input id="email1" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email address" dir="ltr"><button type="submit">Join the waitlist</button></div>
+  <div class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+  <p class="msg" role="status" aria-live="polite"></p>
+  <p class="fine">One email when Rot Mute launches. No spam. Unsubscribe anytime.</p>
+</form></div>
+  <div class="demo rv" aria-label="demo">
+    <div class="win">
+      <div class="bar"><span></span><span></span><span></span><em>Try it. Tap a word, switch the mode.</em></div>
+      <div class="wbody">
+        <div class="side">
+          <h4>You say</h4><div class="chips"><button type="button" class="chip on" data-tag="crypto" aria-pressed="true">crypto</button><button type="button" class="chip on" data-tag="spoilers" aria-pressed="true">spoilers</button><button type="button" class="chip" data-tag="politics" aria-pressed="false">politics</button></div>
+          <h4>What happens</h4><div class="segs"><button type="button" class="seg" data-mode="hide" aria-pressed="false">Hide</button><button type="button" class="seg on" data-mode="dim" aria-pressed="true">Dim</button><button type="button" class="seg" data-mode="shrink" aria-pressed="false">Shrink</button></div>
+          <h4>Rules you review</h4><ul class="rules" id="rules"></ul>
+          <p class="hint">Tap again to undo.</p>
+        </div>
+        <div class="feed" id="feed" data-hidden="hidden" data-none="No rules yet"><div class="fh">Your feed</div><article class="post" data-tag="crypto"><span class="av">M</span><div><b>Mina</b><p>$BONK to the moon!! Last chance before the pump, I&#x27;m all in.</p></div></article><article class="post" data-tag=""><span class="av">O</span><div><b>Omar</b><p>Made koshari for the whole family tonight. Recipe in the comments.</p></div></article><article class="post" data-tag="spoilers"><span class="av">L</span><div><b>Lena</b><p>SPOILER: the finale ends with the two of them leaving town. Wild.</p></div></article><article class="post" data-tag="politics"><span class="av">S</span><div><b>Sam</b><p>Hot take thread: here is why your side is wrong about everything (1/27)</p></div></article><article class="post" data-tag=""><span class="av">N</span><div><b>Nour</b><p>Sunset from the roof today. No filter needed.</p></div></article></div>
+      </div>
     </div>
-    <div class="art"><img src="assets/mascot.png" alt="A cat in sunglasses relaxing in an armchair with a mug" width="520" height="260"></div>
+    <img class="cat" src="assets/mascot.png" alt="A cat in sunglasses relaxing in an armchair with a mug" width="520" height="260">
   </div>
 </div></header>
-<section><div class="wrap"><h2>How it works</h2><ol class="steps"><li><h3>Say it</h3><p>Type what you&#x27;re tired of, like &quot;crypto&quot; or &quot;spoilers&quot;.</p></li><li><h3>Review it</h3><p>Rot Mute turns your words into rules. Nothing is applied silently.</p></li><li><h3>Choose what happens</h3><p>Hide, dim or shrink matching posts. Undo anytime.</p></li></ol></div></section>
-<section class="alt"><div class="wrap two">
-  <img src="assets/shot-popup.png" alt="The Rot Mute popup showing rules and modes" width="396" height="819">
-  <div><h2>Stays on your device</h2><p>Filtering runs in your browser. Your feed isn&#x27;t sent anywhere.</p><p><strong>For Chrome and Firefox. Coming soon.</strong></p></div>
+<div class="mq" aria-hidden="true"><div class="track"><span>crypto</span><span>spoilers</span><span>politics</span><span>hot takes</span><span>giveaways</span><span>engagement bait</span><span>rage threads</span><span>ads in disguise</span><span>crypto</span><span>spoilers</span><span>politics</span><span>hot takes</span><span>giveaways</span><span>engagement bait</span><span>rage threads</span><span>ads in disguise</span></div></div>
+<section class="sec"><div class="wrap">
+  <h2 class="rv">Three steps. Nothing silent.</h2>
+  <ol class="steps"><li class="rv"><h3>Say it</h3><p>Type what you&#x27;re tired of, like &quot;crypto&quot; or &quot;spoilers&quot;.</p></li><li class="rv"><h3>Review it</h3><p>Rot Mute turns your words into rules. Nothing is applied silently.</p></li><li class="rv"><h3>Choose what happens</h3><p>Hide, dim or shrink matching posts. Undo anytime.</p></li></ol>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2 class="rv">Built to calm your feed, not run it.</h2>
+  <div class="bento">
+    <div class="tile big rv"><h3>Plain words in</h3><p>Skip filter syntax. Write what you&#x27;re tired of the way you&#x27;d say it out loud.</p><div class="typing" aria-hidden="true"><span>crypto</span></div></div>
+    <div class="tile phone rv"><img src="assets/shot-popup.png" alt="The Rot Mute popup showing rules and modes" width="396" height="819" loading="lazy"></div>
+    <div class="tile rv"><h3>You review every rule</h3><p>Rot Mute shows the rules it made from your words before it applies them.</p></div>
+    <div class="tile rv"><h3>Hide, dim or shrink</h3><p>Pick how loud a muted post should be. Gone, faded, or small.</p><div class="trio" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div></div>
+    <div class="tile rv"><h3>Always reversible</h3><p>Change your mind? Undo it. Your feed comes back.</p></div>
+    <div class="tile wide rv"><h3>Stays on your device</h3><p>Filtering runs in your browser. Your feed isn&#x27;t sent anywhere.</p></div>
+    <div class="tile rv"><h3>Chrome and Firefox</h3><p>Coming soon to both.</p></div>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <h2 class="rv">Questions</h2>
+  <div class="faq rv"><details><summary>Where does the filtering happen?</summary><p>In your browser, on your device. Your feed isn&#x27;t sent anywhere.</p></details><details><summary>Can I undo a rule?</summary><p>Yes. Everything is reversible, and nothing is applied until you review it.</p></details><details><summary>Which browsers?</summary><p>Chrome and Firefox. Both are coming soon.</p></details><details><summary>When does it launch?</summary><p>Soon. Join the waitlist and we&#x27;ll send one email when it&#x27;s out.</p></details></div>
+</div></section>
+<section class="sec cta"><div class="wrap">
+  <div class="ctabox rv"><h2>Get your feed back.</h2><p>Join the waitlist. One email at launch.</p><form class="waitlist" id="waitlist2" novalidate data-ok="You&#x27;re on the list. We&#x27;ll email you at launch." data-bad="That didn&#x27;t go through. Please check the email and try again." data-off="The waitlist isn&#x27;t connected yet. Please try again later.">
+  <label for="email2">Get a note when it&#x27;s out</label>
+  <div class="row"><input id="email2" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" aria-label="Email address" dir="ltr"><button type="submit">Join the waitlist</button></div>
+  <div class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+  <p class="msg" role="status" aria-live="polite"></p>
+  <p class="fine">One email when Rot Mute launches. No spam. Unsubscribe anytime.</p>
+</form></div>
 </div></section>
 <footer>Rot Mute</footer>
 <script src="config.js"></script>
 <script src="waitlist.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
