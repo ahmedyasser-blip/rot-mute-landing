@@ -1,6 +1,7 @@
 (function(){
- var f=document.getElementById("waitlist"); if(!f) return;
- var m=document.getElementById("msg"), btn=f.querySelector("button");
+ var forms=document.querySelectorAll("form.waitlist"); if(!forms.length) return;
+ [].forEach.call(forms,function(f){
+ var m=f.querySelector(".msg"), btn=f.querySelector("button[type=submit]");
  f.addEventListener("submit",function(e){
  e.preventDefault(); m.className="msg"; m.textContent="";
  var email=f.email.value.trim();
@@ -14,5 +15,6 @@
  .then(function(){m.className="msg ok";m.textContent=f.dataset.ok;f.email.value="";})
  .catch(function(){m.className="msg err";m.textContent=f.dataset.bad;})
  .then(function(){btn.disabled=false;});
+ });
  });
 })();
