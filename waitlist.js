@@ -10,7 +10,7 @@
  var url=(window.ROTMUTE_WAITLIST_ENDPOINT||"").trim();
  if(!url){m.className="msg err";m.textContent=f.dataset.off;return;}
  btn.disabled=true;
- fetch(url,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:window.ROTMUTE_WAITLIST_KEY||"",subject:"Rot Mute waitlist signup",from_name:"Rot Mute landing",email:email,lang:document.documentElement.lang,page:location.pathname})})
+ fetch(url,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:window.ROTMUTE_WAITLIST_KEY||"",subject:"Rot Mute waitlist signup",from_name:"Rot Mute landing",email:email,lang:document.documentElement.lang,page:location.pathname,source:location.search.slice(0,200)})})
  .then(function(r){return r.json().then(function(j){if(!r.ok||j.success===false)throw 0;});})
  .then(function(){m.className="msg ok";m.textContent=f.dataset.ok;f.email.value="";})
  .catch(function(){m.className="msg err";m.textContent=f.dataset.bad;})
