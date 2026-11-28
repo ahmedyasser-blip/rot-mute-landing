@@ -104,6 +104,8 @@ footer{padding:56px 20px 40px;text-align:center;color:#8f84b9}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
+.js .rv{animation:rvfb .6s ease 1.5s forwards}@keyframes rvfb{to{opacity:1;transform:none}}
+.hero .rv{opacity:1!important;transform:none!important;animation:none}
 @media(max-width:860px){.bento{grid-template-columns:repeat(2,1fr)}.tile.big{grid-area:auto;grid-column:span 2}.tile.phone{grid-area:auto;grid-column:span 2}.tile.phone img{width:min(260px,70%)}.steps{grid-template-columns:1fr}}
 @media(max-width:700px){.wbody{grid-template-columns:1fr}.side{border-inline-end:0;border-bottom:1px solid var(--line)}.feed{min-height:0}.cat{position:static;display:block;margin:-10px auto -90px;width:min(260px,70%)}.demo{margin-bottom:60px}.hero{padding-top:40px}.sec{padding-top:64px}.row{flex-wrap:wrap}form.waitlist button[type=submit]{flex:1 1 100%}input[type=email]{flex:1 1 100%}.pill{padding:8px 12px;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.track{width:auto;justify-content:center;flex-wrap:wrap}.track span:nth-child(n+9){display:none}}
