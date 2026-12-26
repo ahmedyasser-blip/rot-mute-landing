@@ -20,13 +20,17 @@
 .legal li{margin:.35rem 0}
 .legal strong{color:var(--ink)}
 .legal code{background:rgba(255,255,255,.09);color:#EDE8FF;padding:.1em .35em;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}
+.langs{display:inline-flex;align-items:center;gap:2px}
+.langs .lang{padding:8px 9px;font-size:.88rem;font-weight:500;opacity:.6;letter-spacing:.02em}
+.langs .lang[aria-current]{opacity:1;font-weight:700}
+.langs .lsep{color:#8f84b9;opacity:.7}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="nav"><div class="wrap navin">
   <a class="brand" href="../" aria-label="Rot Mute"><img src="../assets/wordmark.png" alt="Rot Mute" width="119" height="80"></a>
-  <div class="navr"><a class="pill" href="../#join">Join the waitlist</a></div>
+  <div class="navr"><span class="langs" role="group" aria-label="Language"><a class="lang" href="./" hreflang="en" lang="en" aria-current="page">EN</a><span class="lsep" aria-hidden="true">/</span><a class="lang" href="ar/" hreflang="ar" lang="ar">AR</a></span><a class="pill" href="../#join">Join the waitlist</a></div>
 </div></nav>
 <main class="wrap">
 <article class="legal">
