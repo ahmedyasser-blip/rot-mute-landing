@@ -48,12 +48,14 @@
 <ul>
 <li>YouTube: the home page, the subscriptions feed, search results, the related-videos sidebar on a watch page, and a channel's Videos, Shorts and Playlists tabs (<code>https://www.youtube.com/*</code>).</li>
 <li>X: the home timeline (<code>https://x.com/*</code>).</li>
-<li>LinkedIn: the home feed (<code>https://www.linkedin.com/feed/*</code>).</li>
-<li>Threads: the home feed (<code>https://www.threads.com/</code>).</li>
-<li>Instagram: the home feed (<code>https://www.instagram.com/</code>).</li>
-<li>Facebook: the home feed (<code>https://www.facebook.com/</code> and <code>https://web.facebook.com/</code>).</li>
-<li>Reddit: the home page (<code>https://www.reddit.com/</code>).</li>
+<li>LinkedIn: the whole site (<code>https://www.linkedin.com/*</code>), reading posts on the home feed.</li>
+<li>Threads: the whole site (<code>https://www.threads.com/*</code>), reading posts on the home feed.</li>
+<li>Instagram: the home feed (<code>https://www.instagram.com/*</code>).</li>
+<li>Facebook: the whole site (<code>https://www.facebook.com/*</code> and <code>https://web.facebook.com/*</code>), reading posts on the home feed.</li>
+<li>Reddit: the whole site (<code>https://www.reddit.com/*</code>), reading posts on the home page.</li>
+<li>TikTok: the For You feed (<code>https://www.tiktok.com/*</code>).</li>
 </ul>
+<p>The address in brackets is the browser's own match pattern, and this list is checked against the one list the build verifier reads (<code>scripts/security/approved-content-script-matches.mjs</code>). A whole-origin pattern such as <code>https://www.instagram.com/*</code> means the browser injects the script on that origin; the script then reads only on the route named beside it, and on no other route.</p>
 <p>On those pages Rot Mute also reads the page's address, to decide whether the page is one it supports. It does not build or keep a history of the pages you visit. Each site has its own switch in Settings, and every site except YouTube is off until you turn it on.</p>
 <h2>What Rot Mute does not do</h2>
 <ul>
