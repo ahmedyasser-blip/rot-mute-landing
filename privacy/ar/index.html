@@ -50,12 +50,14 @@
 <ul>
 <li>يوتيوب: الصفحة الرئيسية، وموجز الاشتراكات، ونتائج البحث، والشريط الجانبي للفيديوهات ذات الصلة في صفحة المشاهدة، وتبويبات الفيديوهات و«شورتس» وقوائم التشغيل في القناة (<code>https://www.youtube.com/*</code>).</li>
 <li>إكس: الموجز الرئيسي (<code>https://x.com/*</code>).</li>
-<li>لينكدإن: الموجز الرئيسي (<code>https://www.linkedin.com/feed/*</code>).</li>
-<li>ثريدز: الموجز الرئيسي (<code>https://www.threads.com/</code>).</li>
-<li>إنستغرام: الموجز الرئيسي (<code>https://www.instagram.com/</code>).</li>
-<li>فيسبوك: الموجز الرئيسي (<code>https://www.facebook.com/</code> و<code>https://web.facebook.com/</code>).</li>
-<li>ريديت: الصفحة الرئيسية (<code>https://www.reddit.com/</code>).</li>
+<li>لينكدإن: الموقع كله (<code>https://www.linkedin.com/*</code>)، ويقرأ المنشورات في الموجز الرئيسي.</li>
+<li>ثريدز: الموقع كله (<code>https://www.threads.com/*</code>)، ويقرأ المنشورات في الموجز الرئيسي.</li>
+<li>إنستغرام: الموجز الرئيسي (<code>https://www.instagram.com/*</code>).</li>
+<li>فيسبوك: الموقع كله (<code>https://www.facebook.com/*</code> و<code>https://web.facebook.com/*</code>)، ويقرأ المنشورات في الموجز الرئيسي.</li>
+<li>ريديت: الموقع كله (<code>https://www.reddit.com/*</code>)، ويقرأ المنشورات في الصفحة الرئيسية.</li>
+<li>تيك توك: موجز «لك» (<code>https://www.tiktok.com/*</code>).</li>
 </ul>
+<p>والعنوان بين القوسين هو نمط المطابقة الخاص بالمتصفح، وتُقابَل هذه القائمة بالقائمة الوحيدة التي يقرأها مدقّق البناء (<code>scripts/security/approved-content-script-matches.mjs</code>). ونمط الموقع كله مثل <code>https://www.instagram.com/*</code> يعني أن المتصفح يحقن السكربت على ذلك النطاق، ثم لا يقرأ السكربت إلا على المسار المذكور بجانبه، وعلى أي مسار آخر لا.</p>
 <p>وعلى تلك الصفحات يقرأ روت ميوت أيضًا عنوان الصفحة، ليقرر ما إذا كانت من الصفحات التي يدعمها. ولا يبني سجلًا للصفحات التي تزورها ولا يحتفظ به. ولكل موقع مفتاحه الخاص في الإعدادات، وكل موقع غير يوتيوب يكون مغلقًا حتى تفتحه أنت.</p>
 <h2>ما لا يفعله روت ميوت</h2>
 <ul>
